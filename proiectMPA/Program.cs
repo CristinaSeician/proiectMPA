@@ -1,4 +1,12 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using proiectMPA.Data;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<BeautyDbContext>(options =>
+
+    options.UseSqlServer(builder.Configuration.GetConnectionString("BeautyDbContext") ?? throw new InvalidOperationException("Connection string 'BeautyDbContext' not found.")));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();

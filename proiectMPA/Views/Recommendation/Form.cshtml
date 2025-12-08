@@ -1,0 +1,79 @@
+﻿@model proiectMPA.Models.BeautyHistory
+@{
+    ViewData["Title"] = "Beauty Recommendation";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0 text-center">Beauty Recommendation Form</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="Result" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="UserId" class="form-label"></label>
+                        <select asp-for="UserId" asp-items="@(ViewData["UserId"] as SelectList)" class="form-control" required>
+                            <option value="">-- Select User --</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="ServiceId" class="form-label"></label>
+                        <select asp-for="ServiceId" asp-items="@(ViewData["ServiceId"] as SelectList)" class="form-control" required>
+                            <option value="">-- Select Service --</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="StylistId" class="form-label"></label>
+                        <select asp-for="StylistId" asp-items="@(ViewData["StylistId"] as SelectList)" class="form-control" required>
+                            <option value="">-- Select Stylist --</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Season" class="form-label"></label>
+                        <select asp-for="Season" asp-items="@(ViewData["Seasons"] as SelectList)" class="form-control" required>
+                            <option value="">-- Select Season --</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Budget" class="form-label"></label>
+                        <select asp-for="Budget" asp-items="@(ViewData["Budgets"] as SelectList)" class="form-control" required>
+                            <option value="">-- Select Budget --</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Lifestyle" class="form-label"></label>
+                        <select asp-for="Lifestyle" asp-items="@(ViewData["Lifestyles"] as SelectList)" class="form-control" required>
+                            <option value="">-- Select Lifestyle --</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="NailCondition" class="form-label"></label>
+                        <select asp-for="NailCondition" asp-items="@(ViewData["NailCondition"] as SelectList)" class="form-control" required>
+                            <option value="">-- Select Nail Condition --</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="PreviousStyle" class="form-label"></label>
+                        <select asp-for="PreviousStyle" asp-items="@(ViewData["PreviousStyle"] as SelectList)" class="form-control" required>
+                            <option value="">-- Select Previous Style --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg">Get Recommendation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

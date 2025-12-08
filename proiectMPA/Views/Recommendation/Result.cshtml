@@ -1,0 +1,50 @@
+﻿@model proiectMPA.Models.BeautyHistory
+@{
+    ViewData["Title"] = "Your Beauty Recommendation";
+}
+
+<h2 class="mb-4 text-center">Your Custom Beauty Recommendation</h2>
+
+<div class="row">
+    <!-- Input Data Card -->
+    <div class="col-md-6 mb-4">
+        <div class="card border-primary shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Input Data</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled mb-0">
+                    <li><strong>User:</strong> @ViewBag.User</li>
+                    <li><strong>Service:</strong> @ViewBag.Service</li>
+                    <li><strong>Stylist:</strong> @ViewBag.Stylist</li>
+                    <li><strong>Season:</strong> @ViewBag.Season</li>
+                    <li><strong>Budget:</strong> @ViewBag.Budget</li>
+                    <li><strong>Lifestyle:</strong> @ViewBag.Lifestyle</li>
+                    <li><strong>Nail Condition:</strong> @ViewBag.NailCondition</li>
+                    <li><strong>Previous Style:</strong> @ViewBag.PreviousStyle</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Predicted Results Card -->
+    <div class="col-md-6 mb-4">
+        <div class="card border-success shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Predicted Results</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled mb-0">
+                    <li><strong>Shape:</strong> @ViewBag.PredictedShape</li>
+                    <li><strong>Color:</strong> @ViewBag.PredictedColor</li>
+                    <li><strong>Duration (minutes):</strong> @ViewBag.PredictedDuration</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Optional: Button to go back or make a new prediction -->
+<div class="text-center">
+    <a href="@Url.Action("Form", "Recommendation")" class="btn btn-primary mt-3">Make Another Prediction</a>
+</div>

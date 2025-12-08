@@ -1,0 +1,527 @@
+﻿{
+  "Scenario": "Classification",
+  "DataSource": {
+    "Version": 3,
+    "EscapeCharacter": "\"",
+    "ReadMultiLines": false,
+    "KeepDiacritics": false,
+    "KeepPunctuations": false,
+    "AllowQuoting": false,
+    "Type": "TabularFile",
+    "FilePath": "C:\\eu\\laptop_vechi\\Seician Cristina\\Master\\An_I\\an_I_Medii_de_prog_avansate\\proiectMPA\\beauty_history.csv",
+    "Delimiter": ",",
+    "DecimalMarker": ".",
+    "HasHeader": true,
+    "ColumnProperties": [
+      {
+        "ColumnName": "UserId",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "ServiceId",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "StylistId",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Season",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Budget",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "LifeStyle",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Nailcondition",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "PreviousStyle",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "PredictedShape",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "PredictedColor",
+        "ColumnPurpose": "Label",
+        "ColumnDataFormat": "String",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "PredictedDuration",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      }
+    ]
+  },
+  "Environment": {
+    "Type": "LocalCPU",
+    "Version": 1
+  },
+  "RunHistory": {
+    "Version": 3,
+    "Type": "Result",
+    "Trials": [
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "LightGbmMulti",
+        "Score": 0.17927256839021544,
+        "RuntimeInSeconds": 0.332,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e6 * e11",
+          "e0": {
+            "OutputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape"
+            ],
+            "InputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "UserId",
+              "ServiceId",
+              "StylistId",
+              "PredictedDuration"
+            ],
+            "InputColumnNames": [
+              "UserId",
+              "ServiceId",
+              "StylistId",
+              "PredictedDuration"
+            ]
+          },
+          "e11": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e2": {
+            "InputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape",
+              "UserId",
+              "ServiceId",
+              "StylistId",
+              "PredictedDuration"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e3": {
+            "OutputColumnName": "PredictedColor",
+            "InputColumnName": "PredictedColor",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e6": {
+            "NumberOfLeaves": 876,
+            "MinimumExampleCountPerLeaf": 21,
+            "LearningRate": 0.43626794813436642,
+            "NumberOfTrees": 4,
+            "SubsampleFraction": 0.32431143197722423,
+            "MaximumBinCountPerFeature": 228,
+            "FeatureFraction": 0.99999999,
+            "L1Regularization": 1.4111317428866858E-09,
+            "L2Regularization": 0.10263727536360998,
+            "LabelColumnName": "PredictedColor",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastForestOva",
+        "Score": 0.17844753285929754,
+        "RuntimeInSeconds": 4.411,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e5 * e11",
+          "e0": {
+            "OutputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape"
+            ],
+            "InputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "UserId",
+              "ServiceId",
+              "StylistId",
+              "PredictedDuration"
+            ],
+            "InputColumnNames": [
+              "UserId",
+              "ServiceId",
+              "StylistId",
+              "PredictedDuration"
+            ]
+          },
+          "e11": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e2": {
+            "InputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape",
+              "UserId",
+              "ServiceId",
+              "StylistId",
+              "PredictedDuration"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e3": {
+            "OutputColumnName": "PredictedColor",
+            "InputColumnName": "PredictedColor",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e5": {
+            "NumberOfTrees": 4,
+            "NumberOfLeaves": 4,
+            "FeatureFraction": 0.9759429,
+            "LabelColumnName": "PredictedColor",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastTreeOva",
+        "Score": 0.17789302201066906,
+        "RuntimeInSeconds": 4.027,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e11",
+          "e0": {
+            "OutputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape"
+            ],
+            "InputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "UserId",
+              "ServiceId",
+              "StylistId",
+              "PredictedDuration"
+            ],
+            "InputColumnNames": [
+              "UserId",
+              "ServiceId",
+              "StylistId",
+              "PredictedDuration"
+            ]
+          },
+          "e11": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e2": {
+            "InputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape",
+              "UserId",
+              "ServiceId",
+              "StylistId",
+              "PredictedDuration"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e3": {
+            "OutputColumnName": "PredictedColor",
+            "InputColumnName": "PredictedColor",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e4": {
+            "NumberOfLeaves": 4,
+            "MinimumExampleCountPerLeaf": 18,
+            "NumberOfTrees": 4,
+            "MaximumBinCountPerFeature": 82,
+            "FeatureFraction": 0.90652071720133465,
+            "LearningRate": 0.021460079812699571,
+            "LabelColumnName": "PredictedColor",
+            "FeatureColumnName": "Features",
+            "DiskTranspose": false
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "SdcaMaximumEntropyMulti",
+        "Score": 0.17074074074074075,
+        "RuntimeInSeconds": 82.011,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e9 * e11",
+          "e0": {
+            "OutputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape"
+            ],
+            "InputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "UserId",
+              "ServiceId",
+              "StylistId",
+              "PredictedDuration"
+            ],
+            "InputColumnNames": [
+              "UserId",
+              "ServiceId",
+              "StylistId",
+              "PredictedDuration"
+            ]
+          },
+          "e11": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e2": {
+            "InputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape",
+              "UserId",
+              "ServiceId",
+              "StylistId",
+              "PredictedDuration"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e3": {
+            "OutputColumnName": "PredictedColor",
+            "InputColumnName": "PredictedColor",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e9": {
+            "L1Regularization": 1.1285609,
+            "L2Regularization": 0.03125,
+            "LabelColumnName": "PredictedColor",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "LightGbmMulti",
+        "Score": 0.16872108283872989,
+        "RuntimeInSeconds": 0.275,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e6 * e11",
+          "e0": {
+            "OutputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape"
+            ],
+            "InputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "UserId",
+              "ServiceId",
+              "StylistId",
+              "PredictedDuration"
+            ],
+            "InputColumnNames": [
+              "UserId",
+              "ServiceId",
+              "StylistId",
+              "PredictedDuration"
+            ]
+          },
+          "e11": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e2": {
+            "InputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape",
+              "UserId",
+              "ServiceId",
+              "StylistId",
+              "PredictedDuration"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e3": {
+            "OutputColumnName": "PredictedColor",
+            "InputColumnName": "PredictedColor",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e6": {
+            "NumberOfLeaves": 252,
+            "MinimumExampleCountPerLeaf": 24,
+            "LearningRate": 0.35850611803382854,
+            "NumberOfTrees": 4,
+            "SubsampleFraction": 0.10061121933274035,
+            "MaximumBinCountPerFeature": 295,
+            "FeatureFraction": 0.98906833220218815,
+            "L1Regularization": 1.6700953473758227E-09,
+            "L2Regularization": 0.12546484546162773,
+            "LabelColumnName": "PredictedColor",
+            "FeatureColumnName": "Features"
+          }
+        }
+      }
+    ],
+    "Estimators": {
+      "e0": "OneHotEncoding",
+      "e1": "ReplaceMissingValues",
+      "e2": "Concatenate",
+      "e3": "MapValueToKey",
+      "e4": "FastTreeOva",
+      "e5": "FastForestOva",
+      "e6": "LightGbmMulti",
+      "e7": "LbfgsLogisticRegressionOva",
+      "e8": "LbfgsMaximumEntropyMulti",
+      "e9": "SdcaMaximumEntropyMulti",
+      "e10": "SdcaLogisticRegressionOva",
+      "e11": "MapKeyToValue"
+    },
+    "Schema": "e0 * e1 * e2 * e3 * (e4 + e5 + e6 + e7 + e8 + e9 + e10) * e11",
+    "MetricName": "MacroAccuracy",
+    "ModelFilePath": "C:\\eu\\laptop_vechi\\Seician Cristina\\Master\\An_I\\an_I_Medii_de_prog_avansate\\proiectMPA\\proiectMPA\\PredictColorModel.mlnet"
+  },
+  "Type": "TrainingConfig",
+  "Version": 5,
+  "TrainingOption": {
+    "Version": 2,
+    "Subsampling": false,
+    "Type": "ClassificationTrainingOption",
+    "TrainingTime": 500,
+    "LabelColumn": "PredictedColor",
+    "ValidationOption": {
+      "Version": 0,
+      "Type": "CrossValidationValidationOption",
+      "NumberOfFolds": 5
+    }
+  }
+}

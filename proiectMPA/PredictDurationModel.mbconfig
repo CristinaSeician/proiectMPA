@@ -1,0 +1,469 @@
+﻿{
+  "Scenario": "Regression",
+  "DataSource": {
+    "Version": 3,
+    "EscapeCharacter": "\"",
+    "ReadMultiLines": false,
+    "KeepDiacritics": false,
+    "KeepPunctuations": false,
+    "AllowQuoting": false,
+    "Type": "TabularFile",
+    "FilePath": "C:\\eu\\laptop_vechi\\Seician Cristina\\Master\\An_I\\an_I_Medii_de_prog_avansate\\proiectMPA\\beauty_history.csv",
+    "Delimiter": ",",
+    "DecimalMarker": ".",
+    "HasHeader": true,
+    "ColumnProperties": [
+      {
+        "ColumnName": "UserId",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "ServiceId",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "StylistId",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Season",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Budget",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "LifeStyle",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Nailcondition",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "PreviousStyle",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "PredictedShape",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "PredictedColor",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "PredictedDuration",
+        "ColumnPurpose": "Label",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      }
+    ]
+  },
+  "Environment": {
+    "Type": "LocalCPU",
+    "Version": 1
+  },
+  "RunHistory": {
+    "Version": 3,
+    "Type": "Result",
+    "Trials": [
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "LbfgsPoissonRegressionRegression",
+        "Score": -0.012192673409573062,
+        "RuntimeInSeconds": 0.207,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e7",
+          "e0": {
+            "OutputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape"
+            ],
+            "InputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "UserId",
+              "ServiceId",
+              "StylistId"
+            ],
+            "InputColumnNames": [
+              "UserId",
+              "ServiceId",
+              "StylistId"
+            ]
+          },
+          "e2": {
+            "InputColumnName": "PredictedColor",
+            "OutputColumnName": "PredictedColor"
+          },
+          "e3": {
+            "InputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape",
+              "UserId",
+              "ServiceId",
+              "StylistId",
+              "PredictedColor"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e7": {
+            "L1Regularization": 564.271,
+            "L2Regularization": 0.03125,
+            "LabelColumnName": "PredictedDuration",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "SdcaRegression",
+        "Score": -0.012311437131634762,
+        "RuntimeInSeconds": 82.106,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e8",
+          "e0": {
+            "OutputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape"
+            ],
+            "InputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "UserId",
+              "ServiceId",
+              "StylistId"
+            ],
+            "InputColumnNames": [
+              "UserId",
+              "ServiceId",
+              "StylistId"
+            ]
+          },
+          "e2": {
+            "InputColumnName": "PredictedColor",
+            "OutputColumnName": "PredictedColor"
+          },
+          "e3": {
+            "InputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape",
+              "UserId",
+              "ServiceId",
+              "StylistId",
+              "PredictedColor"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e8": {
+            "L1Regularization": 932.2184,
+            "L2Regularization": 0.03125,
+            "LabelColumnName": "PredictedDuration",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "LbfgsPoissonRegressionRegression",
+        "Score": -0.012444404435486112,
+        "RuntimeInSeconds": 0.22,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e7",
+          "e0": {
+            "OutputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape"
+            ],
+            "InputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "UserId",
+              "ServiceId",
+              "StylistId"
+            ],
+            "InputColumnNames": [
+              "UserId",
+              "ServiceId",
+              "StylistId"
+            ]
+          },
+          "e2": {
+            "InputColumnName": "PredictedColor",
+            "OutputColumnName": "PredictedColor"
+          },
+          "e3": {
+            "InputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape",
+              "UserId",
+              "ServiceId",
+              "StylistId",
+              "PredictedColor"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e7": {
+            "L1Regularization": 32767.996,
+            "L2Regularization": 0.1709657,
+            "LabelColumnName": "PredictedDuration",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "LbfgsPoissonRegressionRegression",
+        "Score": -0.012477408202682793,
+        "RuntimeInSeconds": 0.172,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e7",
+          "e0": {
+            "OutputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape"
+            ],
+            "InputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "UserId",
+              "ServiceId",
+              "StylistId"
+            ],
+            "InputColumnNames": [
+              "UserId",
+              "ServiceId",
+              "StylistId"
+            ]
+          },
+          "e2": {
+            "InputColumnName": "PredictedColor",
+            "OutputColumnName": "PredictedColor"
+          },
+          "e3": {
+            "InputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape",
+              "UserId",
+              "ServiceId",
+              "StylistId",
+              "PredictedColor"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e7": {
+            "L1Regularization": 32767.996,
+            "L2Regularization": 1.7015055,
+            "LabelColumnName": "PredictedDuration",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "LbfgsPoissonRegressionRegression",
+        "Score": -0.012491485607033458,
+        "RuntimeInSeconds": 0.078,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e7",
+          "e0": {
+            "OutputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape"
+            ],
+            "InputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "UserId",
+              "ServiceId",
+              "StylistId"
+            ],
+            "InputColumnNames": [
+              "UserId",
+              "ServiceId",
+              "StylistId"
+            ]
+          },
+          "e2": {
+            "InputColumnName": "PredictedColor",
+            "OutputColumnName": "PredictedColor"
+          },
+          "e3": {
+            "InputColumnNames": [
+              "Season",
+              "Budget",
+              "LifeStyle",
+              "Nailcondition",
+              "PreviousStyle",
+              "PredictedShape",
+              "UserId",
+              "ServiceId",
+              "StylistId",
+              "PredictedColor"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e7": {
+            "L1Regularization": 2550.7688,
+            "L2Regularization": 0.3029177,
+            "LabelColumnName": "PredictedDuration",
+            "FeatureColumnName": "Features"
+          }
+        }
+      }
+    ],
+    "Estimators": {
+      "e0": "OneHotEncoding",
+      "e1": "ReplaceMissingValues",
+      "e2": "FeaturizeText",
+      "e3": "Concatenate",
+      "e4": "FastTreeRegression",
+      "e5": "FastForestRegression",
+      "e6": "LightGbmRegression",
+      "e7": "LbfgsPoissonRegressionRegression",
+      "e8": "SdcaRegression"
+    },
+    "Schema": "e0 * e1 * e2 * e3 * (e4 + e5 + e6 + e7 + e8)",
+    "MetricName": "RSquared",
+    "ModelFilePath": "C:\\eu\\laptop_vechi\\Seician Cristina\\Master\\An_I\\an_I_Medii_de_prog_avansate\\proiectMPA\\proiectMPA\\PredictDurationModel.mlnet"
+  },
+  "Type": "TrainingConfig",
+  "Version": 5,
+  "TrainingOption": {
+    "Version": 2,
+    "Subsampling": false,
+    "Type": "RegressionTrainingOption",
+    "TrainingTime": 500,
+    "LabelColumn": "PredictedDuration",
+    "ValidationOption": {
+      "Version": 0,
+      "Type": "CrossValidationValidationOption",
+      "NumberOfFolds": 5
+    }
+  }
+}
